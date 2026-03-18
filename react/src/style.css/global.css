@@ -1,0 +1,1093 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* =====================================================
+   VARIABLES — Palette UMP Oujda
+   ===================================================== */
+:root {
+    --primary: #006644;
+    --primary-dark: #004d33;
+    --primary-light: #e8f5f0;
+    --gold: #C9A84C;
+    --gold-light: #fdf6e3;
+    --dark: #1a2332;
+    --text: #2d3748;
+    --text-light: #718096;
+    --bg: #f4f7f6;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --danger: #e53e3e;
+    --danger-light: #fff5f5;
+    --shadow-sm: 0 2px 8px rgba(0, 102, 68, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 102, 68, 0.14);
+    --shadow-lg: 0 8px 40px rgba(0, 102, 68, 0.18);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-lg: 22px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================================================
+   RESET
+   ===================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+/* =====================================================
+   ===== Hello.jsx — NAVBAR =====
+   ===================================================== */
+header {
+    width: 100%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 60%, var(--primary) 100%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header img {
+    height: 52px;
+    width: auto;
+}
+
+header a {
+    text-decoration: none;
+    padding: 10px 26px;
+    background: linear-gradient(135deg, var(--gold), #a8893e);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(201, 168, 76, 0.35);
+    transition: var(--transition);
+}
+
+header a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 168, 76, 0.5);
+}
+
+/* =====================================================
+   ===== HomeHero.jsx — HERO SECTION =====
+   ===================================================== */
+.hero {
+    height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(0, 102, 68, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 50%, rgba(201, 168, 76, 0.07) 0%, transparent 55%),
+        var(--bg);
+    position: relative;
+    overflow: hidden;
+}
+
+/* cercles animés derrière le contenu */
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 102, 68, 0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 5s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(201, 168, 76, 0.1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 5s ease-in-out infinite 1.5s;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    padding: 52px 48px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border-top: 5px solid var(--primary);
+    animation: fadeInUp 0.6s ease both;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.hero-content h1 span {
+    color: var(--primary);
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.hero-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(0, 102, 68, 0.3);
+    transition: var(--transition);
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0, 102, 68, 0.4);
+}
+
+/* =====================================================
+   ===== Connect.jsx — CARDS SELECTION =====
+   ===================================================== */
+.cards-container {
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 60px 48px;
+    background:
+        radial-gradient(ellipse at top, rgba(0, 102, 68, 0.06) 0%, transparent 50%),
+        var(--bg);
+    flex-wrap: wrap;
+}
+
+.cards-container .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 32px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border-top: 5px solid var(--primary);
+    text-decoration: none;
+    color: var(--text);
+    width: 220px;
+    transition: var(--transition);
+    animation: fadeInUp 0.4s ease both;
+    cursor: pointer;
+}
+
+.cards-container .card:nth-child(2) {
+    animation-delay: 0.1s;
+    border-top-color: var(--gold);
+}
+
+.cards-container .card:nth-child(3) {
+    animation-delay: 0.2s;
+    border-top-color: var(--dark);
+}
+
+.cards-container .card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.cards-container .card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.cards-container .card:hover img {
+    transform: scale(1.08);
+}
+
+.cards-container .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.cards-container .card .btn {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 3px 10px rgba(0, 102, 68, 0.25);
+}
+
+.cards-container .card:nth-child(2) .btn {
+    background: linear-gradient(135deg, var(--gold), #a8893e);
+    box-shadow: 0 3px 10px rgba(201, 168, 76, 0.25);
+}
+
+.cards-container .card:nth-child(3) .btn {
+    background: linear-gradient(135deg, var(--dark), #2d3748);
+}
+
+/* =====================================================
+   ===== Sform.jsx + Fform.jsx + Cform.jsx — LOGIN FORMS =====
+   ===================================================== */
+.login-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at top left, rgba(0, 102, 68, 0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(201, 168, 76, 0.07) 0%, transparent 50%),
+        var(--bg);
+}
+
+/* wrapper automatique pour tous les formulaires de login */
+body>#root form,
+.Sfomr,
+.Ffomr,
+.Cfomr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: var(--white);
+    padding: 44px 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 420px;
+    border-top: 5px solid var(--primary);
+    animation: fadeInUp 0.5s ease both;
+    margin: 60px auto;
+}
+
+/* titre des pages login */
+.titreS,
+.titre {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 48px auto 0;
+    letter-spacing: 0.3px;
+}
+
+.titreS::after,
+.titre::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    border-radius: 2px;
+    margin: 8px auto 0;
+}
+
+/* image dans les forms */
+form img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 12px;
+    background: var(--primary-light);
+    border: 2px solid rgba(0, 102, 68, 0.15);
+}
+
+/* groupes input */
+.ID-etudent,
+.pass-etudent,
+.ID-Fontionnaire,
+.pass-Fonctionnaire {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ID-etudent label,
+.pass-etudent label,
+.ID-Fontionnaire label,
+.pass-Fonctionnaire label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: 0.3px;
+}
+
+.ID-etudent input,
+.pass-etudent input,
+.ID-Fontionnaire input,
+.pass-Fonctionnaire input {
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fafcfb;
+    outline: none;
+    transition: var(--transition);
+}
+
+.ID-etudent input:focus,
+.pass-etudent input:focus,
+.ID-Fontionnaire input:focus,
+.pass-Fonctionnaire input:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(0, 102, 68, 0.1);
+}
+
+/* boutons connecter */
+form button,
+.Fbtn,
+.Cbtn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(0, 102, 68, 0.3);
+    transition: var(--transition);
+    margin-top: 4px;
+}
+
+form button:hover,
+.Fbtn:hover,
+.Cbtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(0, 102, 68, 0.42);
+}
+
+/* =====================================================
+   ===== Student.jsx — STUDENT PAGE =====
+   ===================================================== */
+.student-info {
+    width: 100%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 48px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 60%, var(--primary) 100%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.greeting {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.greeting span {
+    color: var(--gold);
+}
+
+.neavaue {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.Add {
+    padding: 9px 20px;
+    background: linear-gradient(135deg, var(--gold), #a8893e);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+    box-shadow: 0 3px 12px rgba(201, 168, 76, 0.35);
+    white-space: nowrap;
+}
+
+.Add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(201, 168, 76, 0.5);
+}
+
+.deconx {
+    padding: 9px 20px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.deconx:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+/* popup overlay */
+.form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease both;
+}
+
+.form-popup {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+    border-top: 5px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: slideUp 0.3s ease both;
+}
+
+.form-popup h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    text-align: center;
+}
+
+.form-popup select {
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fafcfb;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-popup select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 102, 68, 0.1);
+}
+
+.btns {
+    display: flex;
+    gap: 12px;
+}
+
+.Ajout {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+    box-shadow: 0 3px 12px rgba(0, 102, 68, 0.25);
+}
+
+.Ajout:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 18px rgba(0, 102, 68, 0.38);
+}
+
+.Annuler {
+    flex: 1;
+    padding: 12px;
+    background: var(--bg);
+    color: var(--text-light);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.Annuler:hover {
+    background: var(--danger-light);
+    color: var(--danger);
+    border-color: #fed7d7;
+}
+
+/* tabs filtres */
+.type-docu {
+    display: flex;
+    margin: 28px 48px 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.type-docu button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.type-docu button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* documents grid */
+.documents-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 48px;
+}
+
+.documents-list>p {
+    color: var(--text-light);
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+.document-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    border-left: 5px solid var(--primary);
+    transition: var(--transition);
+    animation: fadeInUp 0.3s ease both;
+}
+
+.document-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.document-card p {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.document-card p strong {
+    font-size: 15px;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+/* =====================================================
+   ===== Fonctionnaire.jsx — FONCTIONNAIRE PAGE =====
+   ===================================================== */
+.page-wrapper {
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.student-header {
+    width: 100%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 60%, var(--primary) 100%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.student-greeting {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.student-greeting span {
+    color: var(--gold);
+}
+
+.page-main {
+    padding: 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--primary);
+    transition: var(--transition);
+    animation: fadeInUp 0.4s ease both;
+}
+
+.card-gold {
+    border-top-color: var(--gold);
+}
+
+.card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.form-input {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fafcfb;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 102, 68, 0.1);
+}
+
+.form-select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fafcfb;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 102, 68, 0.1);
+}
+
+.form-error {
+    color: var(--danger);
+    font-size: 13px;
+    padding: 10px 14px;
+    background: var(--danger-light);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--danger);
+    margin-top: 4px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* boutons système */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    box-shadow: 0 3px 12px rgba(0, 102, 68, 0.28);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(0, 102, 68, 0.42);
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold), #a8893e);
+    color: var(--white);
+    box-shadow: 0 3px 12px rgba(201, 168, 76, 0.28);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(201, 168, 76, 0.42);
+}
+
+.btn-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid #fed7d7;
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    margin-left: auto;
+}
+
+.btn-ghost:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-sm {
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+/* student result card */
+.student-result-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--primary-light);
+    border: 1.5px solid rgba(0, 102, 68, 0.18);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 12px 0;
+    animation: fadeInUp 0.3s ease both;
+}
+
+.student-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--gold));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 102, 68, 0.25);
+}
+
+/* niveau accordion */
+.niveau-block {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-bottom: 12px;
+    animation: fadeInUp 0.3s ease both;
+}
+
+.niveau-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+    color: var(--white);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.niveau-header:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.niveau-count {
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 2px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: auto;
+    margin-right: 12px;
+}
+
+.niveau-body {
+    padding: 16px;
+    background: #fafcfb;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fonc-doc-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--gold);
+    transition: var(--transition);
+}
+
+.fonc-doc-card:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+}
+
+.doc-card-type {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.doc-card-info {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+/* badges état */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.badge-encours {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-pris {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-delivred {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-declined {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* popup overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease both;
+}
+
+.popup {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+    border-top: 5px solid var(--primary);
+    animation: slideUp 0.3s ease both;
+}
+
+.popup-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* footer */
+.footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: var(--text-light);
+    border-top: 1px solid var(--border);
+    background: var(--white);
+    margin-top: 40px;
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 0.9;
+    }
+}
